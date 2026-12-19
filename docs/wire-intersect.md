@@ -60,6 +60,26 @@ Add a margin around the viewport to trigger the action before/after the element 
 <div wire:intersect.margin.10%.25px.25px.25px="loadMore">...</div>
 ```
 
+## Observe within a parent element
+
+By default, `wire:intersect` observes an element relative to the browser viewport. Use the `.parent` modifier to observe it relative to its immediate parent element instead.
+
+This is useful when working with scrollable containers, where you want an action to run as an element becomes visible within the container rather than the browser viewport.
+
+```blade
+<div style="height: 200px; overflow-y: auto;">
+    <div style="height: 300px;">
+        Scroll down to find the target.
+    </div>
+
+    <div wire:intersect.parent="loadMore">
+        Target: load more content
+    </div>
+</div>
+```
+
+In this example, `loadMore` runs when the target element intersects with its parent container.
+
 ## Fire once
 
 Use the `.once` modifier to ensure the action only fires on the first intersection:
